@@ -1,5 +1,4 @@
-name = "quota"
-version = "1.0.0"
+name = "Quota"
 defaultTargets = ["Quota"]
 
 [[require]]

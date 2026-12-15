@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
 \usepackage{amsmath,amssymb,xcolor}
+\usepackage{lmodern}
 \definecolor{ink}{HTML}{153A54}
 \definecolor{accent}{HTML}{14645D}
 \usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
@@ -56,7 +57,6 @@ Distance to $0$ & $0$ & $0$ & $43$ & $44$\\
 \end{tabular}
 \end{center}
 The two voters at $0$ meet the PFC quota and both fail against $0$ for every finite $\gamma$. For $1<\alpha<2$, AC tests groups of size at least $\lceil2\alpha\rceil\in\{3,4\}$. Every such group includes a saving of $40$, more than the two possible losses of $8$ combined. Each winner separately costs at least as much as the committee for each voter. Thus $(\alpha,1)$-$\AC$ holds, and the grand coalition is always tested.
-\newpage
 \sect{3\quad The sharp threshold at fixed sizes}
 \lead{Theorem.}Fix positive integers $n,k$ and real $\alpha,\beta\ge1$. Let
 \[
@@ -87,10 +87,12 @@ To check AC at cost factor one, comparisons with winners hold pointwise. For the
 \]
 If $t>n$ there is no coalition to test. In all cases $(\alpha,1)$-$\AC$ holds, hence so does $(\alpha,\beta)$-$\AC$. This concludes the proof.\done
 
+\lead{Distinct-point metric sharpness.} For a proposed factor $1\le\gamma<\beta$, choose $\gamma<\beta'<\beta$ and use the sharpness construction at $\beta'$ in place of $\beta$. At the original positions, each relevant outsider comparison has strict slack at cost factor $\beta$, because the total distance to the outsider is positive. Each member of the witness coalition has strict PFC violation at factor $\gamma$. The two strict properties persist under sufficiently small distinct perturbations of all positions in the line; comparisons with winners hold pointwise after perturbation. Thus the threshold and its sharp factor also hold in the distinct-point model. The perturbation argument is a paper proof.
+
 \lead{Consequence.}Equivalently the allowable multipliers satisfy $\alpha\le k\lceil n/k\rceil/n$. At every even $n$ with $k=2$, any $1<\alpha\le2$ exceeds this threshold while still testing the grand coalition. The distinct-point construction depends on $\gamma$. In the pseudometric model one may instead fix $R=2n$ and move the first $q$ voters to $0$. Their excesses remain $R$, and this one instance defeats every finite factor.
 
 \small
-\lead{Verification.}The companion Lean file \texttt{Quota.lean} proves transfer, separation, the threshold equivalence on the line, and sharpness. The Python verifier checks the four-voter coalitions by exact affine arithmetic. Point distinctness follows from the spacing argument above.
+\lead{Verification.}The companion Lean file \texttt{Quota.lean} proves transfer, separation, the threshold equivalence on the line, and sharpness. The Python verifier checks the four-voter coalitions by exact affine arithmetic. Point distinctness follows from the spacing and perturbation arguments above. AI tools assisted research, drafting, and verification. The independent check was not external peer review.
 
 \lead{[1]}Yusuf Hakan Kalayci and David Kempe. Relationships and Connections between Definitions of Metric Proportional Representation. \emph{AAMAS 2026}, 782--790.
 \href{https://doi.org/10.65109/VKHN5660}{doi.org/10.65109/VKHN5660}.

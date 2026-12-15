@@ -1,0 +1,24 @@
+{
+  "title": "The Exact Quota Threshold for Proportionally Fair Clustering",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "status": "preprint",
+  "date": "2026-12-15",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "The approximate core does not imply any finite approximation to proportionally fair clustering when the coalition-size multiplier lies strictly between one and two. At fixed population and committee sizes, a finite uniform guarantee exists exactly when the rounded coalition quotas coincide; then the optimal factor equals the approximate core’s cost factor.",
+  "problemSources": [
+    {
+      "label": "AAMAS 2026 · Kalayci–Kempe, §5, p. 789",
+      "url": "https://ifaamas.org/Proceedings/aamas2026/pdfs/VKHN5660.pdf#page=8"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the finite quota, separation and sharpness theorems. The extension from co-located sharpness witnesses to distinct points is a paper proof.",
+  "aiDisclosure": "AI tools assisted research, drafting and verification; the internal review was not external peer review."
+}

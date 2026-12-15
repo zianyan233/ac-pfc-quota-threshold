@@ -1,10 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 /-! The core and proportional fairness under a change in the coalition quota.
 Voters are indexed by range n. Distances to a finite committee use the
@@ -12,6 +13,8 @@ nonempty infimum. Testing all candidates is equivalent to testing a minimizer.
 -/
 noncomputable section
 open Finset
+@[expose] public section
+
 namespace Quota
 
 variable {X : Type} {n k q t : ℕ} {α β γ R : ℝ}
@@ -255,12 +258,12 @@ theorem sharp (hn : 0 < n) (hk : 0 < k) (hγ : 1 ≤ γ) (hβ : γ < β) (t : �
     rw [cost] at hi
     exact hβ.not_ge (by simpa [line] using hi)
 
-#print axioms Quota.tested
-#print axioms Quota.eligible
-#print axioms Quota.transfer
-#print axioms Quota.separation
-#print axioms Quota.classification
-#print axioms Quota.intermediate
-#print axioms Quota.sharp
+
+
+
+
+
+
+
 
 end Quota

@@ -1,0 +1,7 @@
+'Quota.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quota.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
