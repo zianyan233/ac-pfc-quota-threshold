@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint if you use this proof or formalization."
+type: software
+title: "The Exact Quota Threshold for Proportionally Fair Clustering"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+    website: "https://github.com/zianyan233"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+keywords:
+  - computational social choice
+  - metric committee selection
+  - proportional fairness
+  - approximate core
+  - Lean 4

@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The Exact Quota Threshold for Proportionally Fair Clustering},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\color{ink}\Large\bfseries #1}\par}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\PFC}{\mathrm{PFC}}
+\newcommand{\done}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}Yuanhongde Wang\hfil Proportionally fair clustering}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}Metric committee selection\hfil\thepage}}%
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\color{accent}\bfseries RESEARCH PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 15 December 2026}
+\par\vspace{4pt}
+{\huge\color{ink}\bfseries The Exact Quota Threshold for\\[2pt] Proportionally Fair Clustering\par}
+{\large Yuanhongde Wang}\enspace
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}
+
+\lead{Abstract.}Kalayci and Kempe [1, \S5] ask whether the approximate core implies any finite approximation to proportionally fair clustering when the coalition size multiplier lies strictly between one and two. We give a negative answer with four voters, two winners and core cost factor one. For fixed population and committee sizes, a finite guarantee exists exactly when the two rounded quotas agree. In that case the best factor is the core cost factor. Otherwise even distinct points on the real line give unbounded loss.
+
+\sect{1\quad Two coalition tests}
+Let $V$ be a set of $n\ge1$ voters and $C$ a finite set of candidates in a common pseudometric space. The sets may overlap. Write $W\subseteq C$ for a committee of size $k\ge1$, $d(v,W)=\min_{w\in W}d(v,w)$ and $p=n/k$ for the Hare quota. We use [1, Definitions 1 and 3] with real factors $\alpha,\beta,\gamma\ge1$.
+
+\lead{Approximate core.}The committee satisfies $(\alpha,\beta)$-$\AC$ if every $S\subseteq V$ with $|S|\ge\alpha p$ satisfies
+\[
+ \sum_{v\in S}d(v,W)\ \le\ \beta\min_{c\in C}\sum_{v\in S}d(v,c).
+\]
+\lead{Proportionally fair clustering.}The committee satisfies $\gamma$-$\PFC$ if, for every $S\subseteq V$ with $|S|\ge p$ and every $c\in C\setminus W$, some $v\in S$ satisfies $d(v,W)\le\gamma d(v,c)$.
+
+At $\alpha=1$, summing strict violations proves that $\beta$ is a valid PFC factor [1, Theorem 4.10]. Example 4.5 of [1] separates the tests for $\alpha\ge2$. The difference for $1<\alpha<2$ already appears when the quota is two.
+
+\sect{2\quad A single example for the open interval}
+Place two voters at $0$ and one each at $43$ and $44$ on the line. Take $C=\{0,8,40\}$ and $W=\{8,40\}$. The following table compares what each voter pays with the committee and with the sole unselected candidate.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrrrr}
+\hline
+Voter position & $0$ & $0$ & $43$ & $44$\\
+\hline
+Distance to $W$ & $8$ & $8$ & $3$ & $4$\\
+Distance to $0$ & $0$ & $0$ & $43$ & $44$\\
+\color{accent}Committee cost minus cost at $0$ & $+8$ & $+8$ & $-40$ & $-40$\\
+\hline
+\end{tabular}
+\end{center}
+The two voters at $0$ meet the PFC quota and both fail against $0$ for every finite $\gamma$. For $1<\alpha<2$, AC tests groups of size at least $\lceil2\alpha\rceil\in\{3,4\}$. Every such group includes a saving of $40$, more than the two possible losses of $8$ combined. Each winner separately costs at least as much as the committee for each voter. Thus $(\alpha,1)$-$\AC$ holds, and the grand coalition is always tested.
+\newpage
+\sect{3\quad The sharp threshold at fixed sizes}
+\lead{Theorem.}Fix positive integers $n,k$ and real $\alpha,\beta\ge1$. Let
+\[
+ q=\lceil n/k\rceil,\qquad t=\lceil\alpha n/k\rceil .
+\]
+Over all finite instances with these sizes and arbitrary candidate sets admitting $k$ winners, $(\alpha,\beta)$-$\AC$ implies $\gamma$-$\PFC$ for some uniform finite $\gamma$ if and only if $q=t$. When $q=t$ the least such $\gamma$ is $\beta$. When $q<t$, the separation holds even at $\beta=1$ with $k+1$ candidates and all positions distinct on the line.
+
+\lead{Proof.}We have $1\le q\le n$ and $q\le t$. If $q=t$, fix a PFC coalition $S$ and an outsider $c$. AC bounds the committee cost on $S$ by $\beta$ times the total cost at $c$. Strict violation for every member contradicts this bound upon summing.
+
+For sharpness when $\beta>1$, place all voters at $0$, all winners at $\beta$, and the only outsider at $1$, using distinct labels for co-located points. Each coalition pays exactly $\beta$ times its minimum total cost. Every voter has individual ratio $\beta$ against the outsider. For $\beta=1$ the definition itself requires $\gamma\ge1$.
+
+Now let $q<t$ and fix any proposed $\gamma\ge1$. Set $R=(\gamma+1)n$. Use winners $w_j=R+jnR$ for $0\le j<k$ and add the single candidate $0$. Put voter $i$, for $0\le i<n$, at
+\[
+ x_i=\begin{cases}
+ -(i+1) & i<q,\\
+ (n+1)R+i+1 & i\ge q .
+ \end{cases}
+\]
+The second group can occur only if $k\ge2$, in which case $(n+1)R=w_1$. Its offsets are at most $n$, strictly less than the spacing $nR$ of the winners. All voter and candidate positions are distinct.
+
+The first $q$ voters have nearest winner $R$ and form a PFC coalition. Against $0$ every one of them has a strictly positive margin of violation,
+\[
+ d(x_i,W)-\gamma |x_i|=R-(\gamma-1)(i+1)\ \ge\ 2n.
+\]
+To check AC at cost factor one, comparisons with winners hold pointwise. For the outsider write $\Delta_i=d(x_i,W)-|x_i|$. Each of the first $q$ voters has $\Delta_i=R$. Any remaining voter can use $w_1$, so $\Delta_i\le -(n+1)R$. Every AC coalition $S$ has at least $t>q$ voters and therefore contains at least one such saving. Consequently
+\[
+ \sum_{i\in S}\Delta_i\ \le\ (|S|-1)R-(n+1)R\ \le\ -2R.
+\]
+If $t>n$ there is no coalition to test. In all cases $(\alpha,1)$-$\AC$ holds, hence so does $(\alpha,\beta)$-$\AC$. This concludes the proof.\done
+
+\lead{Consequence.}Equivalently the allowable multipliers satisfy $\alpha\le k\lceil n/k\rceil/n$. At every even $n$ with $k=2$, any $1<\alpha\le2$ exceeds this threshold while still testing the grand coalition. The distinct-point construction depends on $\gamma$. In the pseudometric model one may instead fix $R=2n$ and move the first $q$ voters to $0$. Their excesses remain $R$, and this one instance defeats every finite factor.
+
+\small
+\lead{Verification.}The companion Lean file \texttt{Quota.lean} proves transfer, separation, the threshold equivalence on the line, and sharpness. The Python verifier checks the four-voter coalitions by exact affine arithmetic. Point distinctness follows from the spacing argument above.
+
+\lead{[1]}Yusuf Hakan Kalayci and David Kempe. Relationships and Connections between Definitions of Metric Proportional Representation. \emph{AAMAS 2026}, 782--790.
+\href{https://doi.org/10.65109/VKHN5660}{doi.org/10.65109/VKHN5660}.
+\end{document}

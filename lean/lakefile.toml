@@ -1,0 +1,11 @@
+name = "quota"
+version = "1.0.0"
+defaultTargets = ["Quota"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Quota"

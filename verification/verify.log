@@ -1,0 +1,32 @@
+u = gamma - 1 >= 0. Each slack is candidate cost minus committee cost.
+n=4, k=2. Candidate order: 0, R, 5R. Voter indices start at 0.
+alpha in (1, 3/2]
+n=4 k=2 q=2 t=3 co-located=False
+  PFC margins at 0 for the first q voters: 8+3u 8+2u
+  S=(0, 1, 2) candidate slacks: 24+12u 32+16u 64+32u
+  S=(0, 1, 3) candidate slacks: 24+12u 32+16u 64+32u
+  S=(0, 2, 3) candidate slacks: 72+36u 64+32u 32+16u
+  S=(1, 2, 3) candidate slacks: 72+36u 64+32u 32+16u
+  S=(0, 1, 2, 3) candidate slacks: 64+32u 64+32u 64+32u
+n=4 k=2 q=2 t=3 co-located=True
+  PFC margins at 0 for the first q voters: 8+0u 8+0u
+  S=(0, 1, 2) candidate slacks: 24+0u 32+0u 64+0u
+  S=(0, 1, 3) candidate slacks: 24+0u 32+0u 64+0u
+  S=(0, 2, 3) candidate slacks: 72+0u 64+0u 32+0u
+  S=(1, 2, 3) candidate slacks: 72+0u 64+0u 32+0u
+  S=(0, 1, 2, 3) candidate slacks: 64+0u 64+0u 64+0u
+alpha in (3/2, 2]
+n=4 k=2 q=2 t=4 co-located=False
+  PFC margins at 0 for the first q voters: 8+3u 8+2u
+  S=(0, 1, 2, 3) candidate slacks: 64+32u 64+32u 64+32u
+n=4 k=2 q=2 t=4 co-located=True
+  PFC margins at 0 for the first q voters: 8+0u 8+0u
+  S=(0, 1, 2, 3) candidate slacks: 64+0u 64+0u 64+0u
+Additional boundary checks
+  n=7 k=3 alpha=9/7 q=t=3 tight beta=7/3
+  n=7 k=3 alpha=13/10 q=3 t=4 AC groups=64
+  n=8 k=2 alpha=101/100 q=4 t=5 AC groups=93
+  n=3 k=5 alpha=7/4 q=1 t=2 AC groups=4
+  n=4 k=1 alpha=5/4 q=4 t=5 AC groups=0
+  n=1 k=1 alpha=3/2 q=1 t=2 AC groups=0
+PASS. Every displayed affine inequality holds for all real gamma >= 1.
