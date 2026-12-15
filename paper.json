@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the finite quota, separation and sharpness theorems. The extension from co-located sharpness witnesses to distinct points is a paper proof.",
-  "aiDisclosure": "AI tools assisted research, drafting and verification; the internal review was not external peer review."
+  "aiDisclosure": "AI tools assisted research, drafting and verification; the internal review was not external peer review.",
+  "doi": "10.5281/zenodo.25222842",
+  "zenodoDoi": "10.5281/zenodo.25222842"
 }
